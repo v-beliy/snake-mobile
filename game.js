@@ -32,7 +32,7 @@ let gameMode = '';
 let canTurn = true;
 let timer = null;
 
-// Завантажуємо збережені рекорди з пам'яті браузера
+// Loading saved records from the browser's memory
 let highScores = JSON.parse(localStorage.getItem('snakeHighScores')) || {
     easy: 0,
     hard: 0,
@@ -51,7 +51,7 @@ function updateHighScoreDisplay() {
 }
 updateHighScoreDisplay();
 
-// Вібровідгук (працює на Android, безпечно ігнорується на iOS/ПК)
+// Vibration (works on Android, safely ignored on iOS/PC)
 function vibrate(pattern) {
     if (navigator.vibrate) {
         navigator.vibrate(pattern);
@@ -180,7 +180,7 @@ function togglePause() {
     }
 }
 
-// Автопауза, якщо користувач згорнув браузер або перемкнув додаток
+// Autopause if the user minimizes the browser or switches applications
 document.addEventListener('visibilitychange', () => {
     if (document.hidden && state === GameState.PLAYING) {
         togglePause();
@@ -230,7 +230,7 @@ function move() {
 
     if (samePoint(newHead, apple)) {
         score++;
-        vibrate(25); // Легкий відгук при з'їданні яблука
+        vibrate(25); // Light vibration when eating an apple
         saveHighScore();
 
         if (score === 25) {
@@ -270,7 +270,7 @@ function checkCollisions() {
     }
     if (state === GameState.GAME_OVER) {
         clearInterval(timer);
-        vibrate([100, 50, 100]); // Подвійна вібрація при зіткненні
+        vibrate([100, 50, 100]); // Double vibration on collision
         saveHighScore();
         showEndScreen('GAME OVER', `Your Score: ${score}`, '#3b82f6');
     }
