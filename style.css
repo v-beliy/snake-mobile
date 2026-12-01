@@ -112,3 +112,14 @@ body {
     background-color: #00ff00;
     color: black;
 }
+
+footer {
+    width: 95vw;
+    max-width: 600px;
+    background-color: #1e1e1e;
+    border-top: 2px solid #333;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 13px;
+    color: #aaaaaa;
+}
