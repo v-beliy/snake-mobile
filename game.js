@@ -107,7 +107,7 @@ function spawnObstacles(count) {
     if (gameMode !== 'extraHard') return;
 
     for (let i = 0; i < count; i++) {
-        let shapeSize = randomInt(5) + 3;
+        let shapeSize = randomInt(5) + 4; // Wall length from 4 to 8 cells
         let current = null;
 
         while (true) {
@@ -121,11 +121,12 @@ function spawnObstacles(count) {
             }
         }
 
-        let attempts = 0;
-        for (let j = 1; j < shapeSize && attempts < 20; j++) {
-            attempts++;
+        // We choose the direction ONCE for the entire obstacle
+        let dir = randomInt(4);
+
+        for (let j = 1; j < shapeSize; j++) {
+            if (Math.random() < 0.3) dir = randomInt(4); // 30% chance to turn at a 90° angle
             let next = { x: current.x, y: current.y };
-            let dir = randomInt(4);
 
             if (dir === 0) next.x += tileSize;
             else if (dir === 1) next.x -= tileSize;
@@ -141,7 +142,7 @@ function spawnObstacles(count) {
                 obstacles.push(next);
                 current = next;
             } else {
-                j--;
+                break; // If the wall hits the edge of the field or another obstacle, stop it.
             }
         }
     }
