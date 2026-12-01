@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <!-- Повноекранний режим при додаванні на робочий стіл (iOS / Android) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#121212">
+    <title>Snake Mobile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="topBar">
+        <div id="statusLabel">Level: 1 | Score: 0 | Apples: 5</div>
+        <button id="pauseBtn" onclick="togglePause()">⏸</button>
+    </div>
+
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+        <div id="menuOverlay">
+            <h1 id="menuTitle">SNAKE GAME</h1>
+            <p id="menuSubtitle"></p>
+            <p id="highScoreText"></p>
+            <button onclick="startMode('easy')">1. Easy Mode</button>
+            <button onclick="startMode('hard')">2. Hard Mode</button>
+            <button onclick="startMode('extraHard')">3. ExtraHard Mode</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
